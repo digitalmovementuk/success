@@ -1,0 +1,137 @@
+.practice-gallery,
+.patient-journey {
+  scroll-margin-top: var(--header-height);
+}
+.practice-gallery {
+  padding: 60px clamp(24px, 5vw, 45px) 34px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+}
+.gallery-intro,
+.journey-intro {
+  text-align: center;
+}
+.gallery-intro { max-width: 1030px; margin-inline: auto; }
+.gallery-intro h2,
+.journey-intro h2,
+.journey-step h3 {
+  margin: 0;
+  font: 700 24px/1.2 var(--heading-font);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.gallery-intro p,
+.journey-intro p,
+.journey-step p {
+  margin: 10px 0 0;
+  font: 400 18px/1.4 var(--body-font);
+  letter-spacing: .5px;
+}
+.gallery-tiles,
+.journey-steps { margin: 0; padding: 0; list-style: none; }
+.gallery-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1030px;
+  margin: 42px auto 24px;
+}
+.gallery-tile {
+  position: relative;
+  display: grid;
+  place-items: end start;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #dedbd4;
+  color: var(--white);
+  text-decoration: none;
+}
+.gallery-tile img,
+.journey-step img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.journey-step:nth-child(3) img { object-position: 63% center; }
+.gallery-tile img { position: absolute; inset: 0; filter: grayscale(1); }
+.gallery-tile:focus-visible img { filter: grayscale(0); }
+.gallery-tile span {
+  position: relative;
+  margin: 14px;
+  max-width: calc(100% - 28px);
+  padding: 12px 17px 10px;
+  background: var(--ink);
+  font: 700 14px/1.4 var(--button-font);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.practice-gallery .story-link:focus-visible { outline-color: var(--rust); }
+@media (hover: hover) and (pointer: fine) {
+  .gallery-tile:hover img { filter: grayscale(0); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .gallery-tile img { transition: filter .32s ease; }
+}
+.patient-journey {
+  color: var(--white);
+  background: var(--ink);
+}
+.journey-intro {
+  max-width: 1030px;
+  margin-inline: auto;
+  padding: 40px clamp(24px, 4vw, 50px) 32px;
+}
+.journey-intro .story-link { margin-top: 15px; }
+.journey-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.journey-step {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(460px, 72svh, 650px);
+  padding: 28px clamp(22px, 2.8vw, 44px);
+  background: #424744;
+}
+.journey-step img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.journey-step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(14 15 15 / .91), rgb(14 15 15 / .65) 24%, rgb(14 15 15 / .08) 66%, transparent);
+}
+.journey-step h3 { font-size: 20px; }
+.journey-step p { max-width: 53ch; }
+.journey-step a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.journey-step a:hover { text-decoration-thickness: 2px; }
+.journey-step :focus-visible { outline-color: var(--white); }
+@media (max-width: 992px) {
+  .gallery-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journey-steps { grid-template-columns: 1fr; }
+  .journey-step {
+    min-height: 350px;
+    padding: 26px clamp(28px, 5.2vw, 52px);
+  }
+  .journey-step::before {
+    background: linear-gradient(0deg, rgb(16 17 17 / .84), rgb(16 17 17 / .46) 47%, transparent 90%),
+                linear-gradient(90deg, rgb(20 20 19 / .22), transparent 68%);
+  }
+}
+@media (max-width: 768px) {
+  .practice-gallery { padding-inline: clamp(24px, 8.9vw, 45px); }
+  .gallery-tiles { max-width: 540px; grid-template-columns: 1fr; }
+  .journey-intro { padding-inline: clamp(26px, 8.9vw, 45px); }
+}

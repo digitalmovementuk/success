@@ -1,0 +1,242 @@
+/* The pinned glass bar takes its colour from the section beneath its centre. */
+.masthead {
+  --glass: rgb(255 255 249 / .75);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 8;
+  width: 100%;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-areas: "logo nav contact menu";
+  column-gap: clamp(16px, 1.5vw, 30px);
+  padding-inline: clamp(20px, 2.35vw, 40px);
+  color: #1a1a1a;
+  background: var(--glass);
+  border-bottom: 1px solid rgb(26 26 26 / .11);
+  -webkit-backdrop-filter: blur(11px) saturate(108%);
+  backdrop-filter: blur(11px) saturate(108%);
+  transition: color .18s, background-color .22s, border-color .18s;
+}
+.masthead[data-tone="dark"] {
+  --glass: rgb(15 17 17 / .58);
+  color: #fff;
+  border-bottom-color: rgb(255 255 255 / .18);
+}
+.brand { grid-area: logo; display: grid; align-items: center; }
+.brand img { grid-area: 1 / 1; width: clamp(116px, 9vw, 144px); display: block; transition: opacity .18s; }
+.brand-light, [data-tone="dark"] .brand-dark { opacity: 0; }
+[data-tone="dark"] .brand-light { opacity: 1; }
+
+.header-contact {
+  grid-area: contact;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.header-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.15;
+  letter-spacing: .12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header-contact svg { fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.header-contact a:is(:hover,:focus-visible) span { text-decoration: underline; text-underline-offset: 4px; }
+.menu-trigger { grid-area: menu; width: 56px; height: 56px; margin-right: -9px; }
+.menu-trigger svg { width: 24px; height: 24px; stroke-width: 2.7; stroke-linecap: round; }
+.menu-group { position: relative; }
+.menu-group summary { list-style: none; cursor: pointer; }
+.menu-group summary::-webkit-details-marker { display: none; }
+.main-nav { grid-area: nav; justify-self: start; gap: 1px; }
+.main-nav > .menu-group > summary, .main-nav > .booking {
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  padding: 5px 15px;
+  color: inherit;
+  font: inherit;
+  font-family: var(--button-font);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.main-nav > .booking { padding-inline: 0; margin-left: 15px; }
+.main-nav > .menu-group > summary:hover, .main-nav > .booking:hover { color: inherit; text-decoration: underline; text-underline-offset: 5px; }
+.main-nav .sub-links {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 350px;
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px 15px;
+  color: #fff;
+  background: #1a1a1a;
+  box-shadow: 0 7px 20px rgb(0 0 0 / .13);
+}
+.main-nav .sub-links a {
+  display: block;
+  width: auto;
+  min-height: 48px;
+  padding: 15px;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  white-space: normal;
+}
+.main-nav .sub-links a:is(:hover,:focus-visible) { background: #303030; }
+.masthead :focus-visible, #menu :focus-visible { outline-color: currentColor; }
+#wurzelbehandlung { scroll-margin-top: calc(var(--header-height) + 16px); }
+
+#menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0 0 env(safe-area-inset-bottom);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #1a1a1a;
+  color: #fafaf4;
+  transform: translateX(100%);
+  opacity: 0;
+}
+#menu[open], #menu:target { transform: translateX(0); opacity: 1; }
+#menu::backdrop { background: rgb(12 12 12 / .32); }
+html.has-menu { overflow: hidden; }
+html.has-menu body,
+html.has-menu .masthead { width: calc(100% - var(--scrollbar-gap, 0px)); }
+.menu-head {
+  position: relative;
+  height: 87px;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+}
+.menu-head > a { display: block; }
+.menu-head img { display: block; width: 116px; height: auto; }
+.menu-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56px;
+  height: 47px;
+  background: rgb(0 0 0 / .2);
+}
+.menu-close svg { stroke-width: 2.9; }
+.menu-close:is(:hover,:focus-visible) { background: #393939; }
+.menu-groups {
+  width: min(100%, 750px);
+  margin-inline: auto;
+  padding: 0 40px 30px;
+}
+.menu-groups summary,
+.menu-groups a {
+  position: relative;
+  display: block;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28.8px;
+  letter-spacing: .5px;
+  text-decoration: none;
+  text-transform: none;
+}
+.menu-groups summary { padding: 15px 44px 15px 25px; }
+.menu-groups summary::before,
+.menu-groups summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 13px;
+  width: 10px;
+  height: 2px;
+  border-radius: .6px;
+  background: currentColor;
+  transform: translateY(-50%);
+}
+.menu-groups summary::after { transform: translateY(-50%) rotate(90deg); }
+.menu-groups .menu-group[open] > summary::after { transform: translateY(-50%); }
+.menu-groups .sub-links a { padding: 0 10px 12px 40px; }
+.menu-groups .booking { display: flex; align-items: center; min-height: 44px; padding: 5px 0 5px 25px; }
+.menu-groups :is(summary,a):is(:hover,:focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 993px) and (max-width: 1370px) {
+  .masthead { column-gap: clamp(10px, 1.2vw, 15px); }
+  .header-contact { display: grid; gap: 0; align-content: center; }
+  .header-contact a { font-size: 14px; }
+  .header-contact a:first-child { align-items: flex-end; padding-bottom: 4px; }
+  .header-contact a:last-child { align-items: flex-start; padding-top: 4px; }
+}
+@media (min-width: 993px) and (max-width: 1180px) {
+  .masthead { padding-inline: 12px; column-gap: 6px; }
+  .brand img { width: clamp(90px, 9vw, 102px); }
+  .main-nav > .menu-group > summary { padding-inline: clamp(4px, calc(4vw - 36px), 11px); }
+  .main-nav > .booking { padding-inline: 0; margin-left: 8px; }
+  .menu-trigger { width: 46px; margin: 0; }
+}
+@media (max-width: 992px) {
+  .masthead {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-areas: "contact logo menu";
+    column-gap: 0;
+    padding-inline: clamp(8px, 3vw, 28px);
+  }
+  .masthead .main-nav { display: none; }
+  .brand { justify-self: center; }
+  .brand img { width: clamp(100px, 31vw, 122px); }
+  .header-contact { justify-self: start; gap: 0; }
+  .header-contact a { width: 44px; height: 44px; justify-content: center; }
+  .header-contact svg { width: 20px; height: 20px; }
+  .header-contact a span { display: none; }
+  .menu-trigger { margin-inline-end: 0; }
+}
+@media (min-width: 993px) and (max-width: 1370px) and (max-height: 500px) {
+  :root { --header-height: 88px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .brand img { width: 92px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #menu { transition: transform .35s cubic-bezier(.22,.7,.18,1), opacity .2s, overlay .35s allow-discrete, display .35s allow-discrete; }
+  #menu::backdrop { transition: opacity .3s, overlay .35s allow-discrete, display .35s allow-discrete; }
+  @starting-style {
+    #menu[open] { transform: translateX(100%); opacity: 0; }
+    #menu[open]::backdrop { opacity: 0; }
+  }
+  .menu-groups summary::after { transition: transform .2s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .masthead, .brand img { transition: none; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .story-visual { overflow: hidden; view-timeline-name: --practice-photo; }
+    .story-visual img {
+      animation: practice-photo-drift linear both;
+      animation-timeline: --practice-photo;
+      animation-range: entry 0% exit 100%;
+    }
+    @keyframes practice-photo-drift {
+      from { transform: scale(1.05) translateY(-1.7%); }
+      to { transform: scale(1.05) translateY(1.7%); }
+    }
+  }
+}
