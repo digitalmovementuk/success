@@ -522,3 +522,37 @@ main h2 { hyphens: auto; overflow-wrap: anywhere; }
 @media (max-width: 850px) {
   .question-inner { grid-template-columns: minmax(0,1fr); }
 }
+
+.lp-hero .hero-google-review {
+  width: fit-content;
+  max-width: min(100%, 47ch);
+  padding: 10px 14px;
+  color: #fff;
+  background: rgba(18, 24, 18, .72);
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 10px;
+}
+.hero-google-review figcaption { margin: 0 0 5px; }
+.hero-google-review figcaption .review-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px 8px;
+  min-height: 25px;
+  color: #fff;
+  text-decoration: none;
+}
+.hero-google-review .review-link:hover, .hero-google-review .review-link:focus-visible { text-decoration: underline; }
+.hero-google-review .google-review-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 23px;
+  width: 23px;
+  height: 23px;
+  background: #fff;
+  border-radius: 50%;
+}
+.hero-google-review .google-review-mark svg { display: block; width: 14px; height: 14px; }
+.lp-hero .hero-google-review .review-stars { margin: 0; }
+.lp-hero .hero-google-review .hero-review-author { margin-top: 5px; color: #ecebe3; font-style: normal; font-size: 13px; }
