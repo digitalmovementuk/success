@@ -335,11 +335,11 @@ function faqAccordion() {
 		}
 	};
 
-	// Collapse all (overflow-hidden so the height clip works), open the first.
-	items.forEach((item, i) => {
+	// Match the approved service-page master: open the first answer on load.
+	items.forEach((item, index) => {
 		const panel = item.querySelector("[data-faq-panel]");
 		panel.style.overflow = "hidden";
-		setOpen(item, i === 0, false);
+		setOpen(item, index === 0, false);
 	});
 
 	items.forEach((item) => {
