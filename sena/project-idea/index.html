@@ -353,6 +353,15 @@ h2{font-size:clamp(1.75rem,3.2vw,2.63rem);letter-spacing:-.045em}
 .package-features li{display:flex;align-items:center;gap:10px;min-height:59px;padding:10px 0;border-top:1px solid var(--rule);font-size:.86rem;line-height:1.32}
 .package-features li strong{display:block;font-weight:720}
 .package-features li small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.package-features li:first-child{align-items:flex-start}
+.package-features li:first-child>span,.max-page-scope{padding-top:5px}
+.max-page-scope{flex:1;min-width:0}
+.max-page-bench{margin-top:7px;padding:7px 8px;border-radius:6px;background:var(--surface);font-size:.75rem}
+.max-page-bench>span{display:block;margin-bottom:4px;color:var(--muted);font-size:.68rem}
+.max-page-bench dl,.max-page-bench dd{margin:0}
+.max-page-bench dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.max-page-bench dl>div+div{margin-top:3px}
+.max-page-bench dd{font-weight:750;font-variant-numeric:tabular-nums}
 .package-features .package-unavailable{color:var(--muted);font-size:1rem}
 .package-icon{width:30px;height:30px;flex:none;padding:5px;box-sizing:border-box;border-radius:8px;background:var(--surface);color:var(--ink);fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .appendix-toggle>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;padding:4px 0 12px}
@@ -533,10 +542,10 @@ h2{font-size:clamp(1.75rem,3.2vw,2.63rem);letter-spacing:-.045em}
 <section class="next-step"><div><h2>What we’d build first</h2><p>Once we know the villa, we’ll choose the searches that fit it. Keep your Airbnb listing in place and give guests who find you on social a link to the site.</p></div><ol aria-label="Pages to build first" class="starter-pages"><li><strong>Home page</strong><span>Introduce the villa</span></li><li><strong>Villa page</strong><span>Show rooms, location and features</span></li><li><strong>Dates enquiry</strong><span>Let guests ask you directly</span></li></ol></section><section class="year-plan" id="first-year" aria-labelledby="first-year-title">
 <h2 id="first-year-title">How your villa could gain visibility in search</h2>
 <figure class="year-figure" aria-labelledby="year-figure-title">
-<figcaption><strong id="year-figure-title">Illustrative first year</strong><span>Search visibility</span></figcaption>
+<figcaption><strong id="year-figure-title">Illustrative first year</strong><span>Google &amp; AI search</span></figcaption>
 <div class="year-chart">
 <svg class="year-plot" viewBox="60 40 1000 230" preserveAspectRatio="none" role="img" aria-labelledby="year-plot-title year-plot-desc">
-<title id="year-plot-title">Illustrative first-year search visibility curve</title>
+<title id="year-plot-title">Illustrative first-year visibility curve for Google and AI search</title>
 <desc id="year-plot-desc">Adapted from the Puriva project plan. A gradual rise after launch steepens around the middle of the year and levels off towards month twelve. The curve has no measured values.</desc>
 <defs><linearGradient id="year-curve-fill" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0%" stop-color="#ffd66d" stop-opacity=".27"/><stop offset="100%" stop-color="#ffd66d" stop-opacity=".015"/></linearGradient></defs>
 <path d="M60 100H1060M60 185H1060M60 270H1060M275 40V270M550 40V270M825 40V270" class="year-grid-line" fill="none"/>
@@ -547,10 +556,10 @@ h2{font-size:clamp(1.75rem,3.2vw,2.63rem);letter-spacing:-.045em}
 <div class="year-ticks" aria-hidden="true"><span style="--tick:0%">Launch</span><span style="--tick:21.5%">Month 3</span><span style="--tick:49%">Month 6</span><span style="--tick:76.5%">Month 9</span><span style="--tick:100%">Month 12</span></div>
 </div>
 <ol class="year-phases" role="list">
-<li><span class="year-months">Months 1–3</span><strong>Foundation</strong><p>How guests search for Bali villas.</p></li>
-<li><span class="year-months">Months 4–6</span><strong>Visibility</strong><p>Relevant searches for your villa.</p></li>
-<li><span class="year-months">Months 7–9</span><strong>Refinement</strong><p>What could help guests find you.</p></li>
-<li><span class="year-months">Months 10–12</span><strong>Review</strong><p>What to focus on next.</p></li>
+<li><span class="year-months">Months 1–3</span><strong>First Google appearances</strong><p>Early visibility for relevant villa searches.</p></li>
+<li><span class="year-months">Months 4–6</span><strong>Wider search coverage</strong><p>More searches where guests can find the villa.</p></li>
+<li><span class="year-months">Months 7–9</span><strong>Stronger Google rankings</strong><p>Higher positions for searches that fit the villa.</p></li>
+<li><span class="year-months">Months 10–12</span><strong>AI search visibility</strong><p>The villa may appear in AI travel answers.</p></li>
 </ol>
 </figure>
 </section>
@@ -562,7 +571,13 @@ h2{font-size:clamp(1.75rem,3.2vw,2.63rem);letter-spacing:-.045em}
 <div class="packages-grid"><article class="package" data-offer="1393" data-standard="1990"><header class="package-head"><h3>SEO Light</h3></header><div class="package-rate"><dl><div class="standard-rate"><dt>Monthly retainer</dt><dd>€1,990</dd></div><div><dt>Friends &amp; Family monthly retainer</dt><dd class="family-rate"><strong class="family-price">€1,393</strong><strong class="package-discount">−30%</strong></dd></div></dl></div>
 <ul class="package-features" aria-label="Included deliverables"><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v14H8z M16 3v5h4 M11 12h6 M11 16h6 M4 17V7"/></svg><span><strong>20 SEO pages</strong></span></li><li class="package-unavailable" aria-label="Not included">—</li><li class="package-unavailable" aria-label="Not included">—</li><li class="package-unavailable" aria-label="Not included">—</li></ul></article><article class="package" data-offer="1813" data-standard="2590"><header class="package-head"><h3>SEO Pro</h3></header><div class="package-rate"><dl><div class="standard-rate"><dt>Monthly retainer</dt><dd>€2,590</dd></div><div><dt>Friends &amp; Family monthly retainer</dt><dd class="family-rate"><strong class="family-price">€1,813</strong><strong class="package-discount">−30%</strong></dd></div></dl></div>
 <ul class="package-features" aria-label="Included deliverables"><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v14H8z M16 3v5h4 M11 12h6 M11 16h6 M4 17V7"/></svg><span><strong>100 SEO pages</strong></span></li><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m14.9 9.1-2 4-4 2 2-4z"/></svg><span><strong>Pages for different guest searches</strong><small>Educational, informational and commercial</small></span></li><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20H5V4h14v8 M8 8h8 M8 12h5 M14 18l5.5-5.5 2 2L16 20l-3 1z"/></svg><span><strong>One blog post each week</strong></span></li><li class="package-unavailable" aria-label="Not included">—</li></ul></article><article class="package" data-offer="2303" data-standard="3290"><header class="package-head"><h3>SEO Max</h3></header><div class="package-rate"><dl><div class="standard-rate"><dt>Monthly retainer</dt><dd>€3,290</dd></div><div><dt>Friends &amp; Family monthly retainer</dt><dd class="family-rate"><strong class="family-price">€2,303</strong><strong class="package-discount">−30%</strong></dd></div></dl></div>
-<ul class="package-features" aria-label="Included deliverables"><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v14H8z M16 3v5h4 M11 12h6 M11 16h6 M4 17V7"/></svg><span><strong>100 SEO pages</strong></span></li><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m14.9 9.1-2 4-4 2 2-4z"/></svg><span><strong>Pages for different guest searches</strong><small>Educational, informational and commercial</small></span></li><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20H5V4h14v8 M8 8h8 M8 12h5 M14 18l5.5-5.5 2 2L16 20l-3 1z"/></svg><span><strong>One blog post each week</strong></span></li><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="m8 18-3 3v-3 M10 9l5 2.5-5 2.5z"/></svg><span><strong>Weekly social media content</strong></span></li></ul></article></div>
+<ul class="package-features" aria-label="Included deliverables"><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v14H8z M16 3v5h4 M11 12h6 M11 16h6 M4 17V7"/></svg><div class="max-page-scope">
+<strong>200+ SEO pages</strong>
+<div class="max-page-bench">
+<span>Largest sitemaps in the comparison</span>
+<dl aria-label="Competitor sitemap page counts"><div><dt>The Island Houses</dt><dd>897</dd></div><div><dt>Honeymoon Villas</dt><dd>124</dd></div></dl>
+</div>
+</div></li><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m14.9 9.1-2 4-4 2 2-4z"/></svg><span><strong>Pages for different guest searches</strong><small>Educational, informational and commercial</small></span></li><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20H5V4h14v8 M8 8h8 M8 12h5 M14 18l5.5-5.5 2 2L16 20l-3 1z"/></svg><span><strong>One blog post each week</strong></span></li><li><svg class="package-icon" width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="m8 18-3 3v-3 M10 9l5 2.5-5 2.5z"/></svg><span><strong>Weekly social media content</strong></span></li></ul></article></div>
 <div class="monthly-services" aria-labelledby="monthly-services-title">
 <h3 id="monthly-services-title">What we do for your villa each month</h3>
 <ul class="monthly-services-grid" role="list">
